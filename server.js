@@ -6,10 +6,18 @@ const mongoose = require('mongoose');
 const methodOverride = require('method-override');
 const morgan = require('morgan');
 const session = require('express-session');
+const router = express.Router();
+
 
 const authController = require('./controllers/auth.js');
 
 const port = process.env.PORT ? process.env.PORT : '3000';
+
+
+const foodSchema = new mongoose.Schema({
+  // YOU DO: Define properties of food schema
+});
+
 
 mongoose.connect(process.env.MONGODB_URI);
 
@@ -44,6 +52,8 @@ app.get('/vip-lounge', (req, res) => {
 
 app.use('/auth', authController);
 
+
 app.listen(port, () => {
   console.log(`The express app is ready on port ${port}!`);
+
 });

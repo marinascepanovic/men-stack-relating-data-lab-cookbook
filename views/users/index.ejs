@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Page</title>
+</head>
+<body>
+<%- include('../partials/nav') %>
+
+<h2><%= user.username %>’s Pantry</h2>
+<ul>
+  <% user.pantry.forEach(food => { %>
+    <li>
+      <%= food.name %> (<%= food.quantity %>) 
+      <a href="/users/<%= user._id %>/<%= food._id %>/edit">Edit</a>
+      <form method="POST" action="/users/<%= user._id %>/<%= food._id %>?_method=DELETE" style="display:inline">
+        <button>Delete</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
+<a href="/users/<%= user._id %>/new">Add New Item</a>
+</body>
+</html>
